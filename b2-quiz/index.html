@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deutsch B2 · Interaktives Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231a1a1a'/%3E%3Ctext x='50' y='68' font-size='56' font-family='serif' font-weight='700' text-anchor='middle' fill='%23e8c547'%3EB2%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <main class="app">
+    <!-- ============ START SCREEN ============ -->
+    <section id="start-screen" class="screen active">
+      <header class="brand">
+        <svg class="logo" viewBox="0 0 220 44" aria-label="Deutsch B2 Quiz" fill="none">
+          <rect x="2" y="6" width="38" height="32" rx="6" fill="currentColor" />
+          <text x="21" y="29" font-family="Fraunces, serif" font-size="18" font-weight="700" text-anchor="middle" fill="#faf7f2">B2</text>
+          <text x="50" y="29" font-family="Fraunces, serif" font-size="19" font-weight="600" fill="currentColor" letter-spacing="-0.3">Deutsch · Quiz</text>
+        </svg>
+      </header>
+
+      <div class="hero">
+        <span class="eyebrow">Sprachniveau · B2 · GER</span>
+        <h1>Wie gut ist dein <em>Deutsch</em>?</h1>
+        <p class="lead">40 Fragen aus Grammatik, Wortschatz und Leseverstehen — mit sofortigem Feedback und ausführlichen Erklärungen.</p>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-num">40</span>
+            <span class="stat-label">Fragen</span>
+          </div>
+          <div class="divider"></div>
+          <div class="stat">
+            <span class="stat-num">~25</span>
+            <span class="stat-label">Minuten</span>
+          </div>
+          <div class="divider"></div>
+          <div class="stat">
+            <span class="stat-num">3</span>
+            <span class="stat-label">Bereiche</span>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="start-btn">Quiz starten →</button>
+
+        <div class="categories">
+          <span class="chip">Grammatik · 14</span>
+          <span class="chip">Wortschatz · 13</span>
+          <span class="chip">Leseverstehen · 13</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ SCREEN ============ -->
+    <section id="quiz-screen" class="screen">
+      <div class="quiz-header">
+        <div class="progress-info">
+          <span class="q-counter"><span id="q-current">1</span> / <span id="q-total">40</span></span>
+          <span class="q-category" id="q-category">Grammatik</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <article class="question-card">
+        <div class="q-topic" id="q-topic">Konjunktiv II</div>
+        <div class="q-text-wrap">
+          <div class="q-reading" id="q-reading" hidden></div>
+          <h2 class="q-question" id="q-question">Frage</h2>
+        </div>
+
+        <div class="options" id="options"></div>
+
+        <div class="feedback" id="feedback" hidden>
+          <div class="feedback-header">
+            <span class="feedback-icon" id="feedback-icon"></span>
+            <span class="feedback-title" id="feedback-title"></span>
+          </div>
+          <p class="feedback-text" id="feedback-text"></p>
+        </div>
+
+        <div class="quiz-nav">
+          <button class="btn-ghost" id="skip-btn">Überspringen</button>
+          <button class="btn-primary" id="next-btn" disabled>Weiter →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ RESULTS SCREEN ============ -->
+    <section id="results-screen" class="screen">
+      <div class="results">
+        <span class="eyebrow" id="result-level">Auswertung</span>
+        <h1 id="result-headline">Ergebnis</h1>
+
+        <div class="score-ring">
+          <svg viewBox="0 0 200 200" width="200" height="200">
+            <circle cx="100" cy="100" r="88" stroke="rgba(0,0,0,0.08)" stroke-width="14" fill="none" />
+            <circle id="score-arc" cx="100" cy="100" r="88" stroke="currentColor" stroke-width="14" fill="none"
+                    stroke-dasharray="553" stroke-dashoffset="553" stroke-linecap="round"
+                    transform="rotate(-90 100 100)" />
+          </svg>
+          <div class="score-text">
+            <span class="score-num"><span id="score">0</span><small id="score-total">/40</small></span>
+            <span class="score-pct" id="score-pct">0%</span>
+          </div>
+        </div>
+
+        <p class="result-message" id="result-message"></p>
+
+        <div class="breakdown" id="breakdown"></div>
+
+        <div class="result-actions">
+          <button class="btn-secondary" id="review-btn">Fragen durchsehen</button>
+          <button class="btn-primary" id="restart-btn">Noch einmal</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEW SCREEN ============ -->
+    <section id="review-screen" class="screen">
+      <header class="review-header">
+        <h1>Alle Fragen im Überblick</h1>
+        <button class="btn-ghost" id="back-to-results">← Zurück zum Ergebnis</button>
+      </header>
+      <div class="review-list" id="review-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Deutsch B2 · Gemischtes Quiz · Lernen macht klüger.</span>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
